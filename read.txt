@@ -1,0 +1,64 @@
+You are an expert C++ game engine developer. Create a complete, high-quality, standalone C++ project called "MiniEngine" (Simple 2D Game Engine Framework).
+
+Project root directory: D:\C++\MiniEngine
+
+Requirements:
+- Use modern C++20.
+- Use CMake as build system (provide CMakeLists.txt).
+- Use SFML 2.6+ for window, graphics, input, audio (include clear Windows setup instructions).
+- Implement a minimal but extensible 2D game engine framework with:
+  - Entity-Component-System (ECS) architecture (EntityManager, ComponentManager, SystemManager).
+  - Core systems: RenderSystem (draw sprites/shapes), InputSystem (keyboard/mouse), MovementSystem, CollisionSystem (basic AABB).
+  - Scene management: load/unload scenes, main loop with fixed timestep.
+  - Resource management: textures, sounds, simple asset loading.
+  - Basic camera (2D follow/zoom).
+  - Support for creating a simple demo scene (player sprite moving, jumping, colliding with platforms).
+- Clean, well-commented code following Google C++ Style Guide.
+- Include a simple demo game loop in main.cpp (player can move/jump, collect items, basic collision).
+- Provide example usage in README for extending the engine.
+
+Project structure:
+MiniEngine/
+├── CMakeLists.txt
+├── README.md (professional: title, description, features, architecture overview, screenshots/GIF placeholders, build instructions, usage, how to extend)
+├── LICENSE (MIT License)
+├── .gitignore
+├── src/
+│   ├── main.cpp (demo scene + game loop)
+│   ├── Engine.hpp / Engine.cpp (core engine class)
+│   ├── ECS/
+│   │   ├── Entity.hpp / Entity.cpp
+│   │   ├── Component.hpp / Component.cpp
+│   │   ├── System.hpp / System.cpp
+│   │   ├── EntityManager.hpp / EntityManager.cpp
+│   │   ├── ComponentManager.hpp / ComponentManager.cpp
+│   │   └── SystemManager.hpp / SystemManager.cpp
+│   ├── Systems/
+│   │   ├── RenderSystem.hpp / RenderSystem.cpp
+│   │   ├── InputSystem.hpp / InputSystem.cpp
+│   │   ├── MovementSystem.hpp / MovementSystem.cpp
+│   │   └── CollisionSystem.hpp / CollisionSystem.cpp
+│   ├── Components/
+│   │   ├── Transform.hpp
+│   │   ├── Sprite.hpp
+│   │   ├── Velocity.hpp
+│   │   └── Collider.hpp
+│   └── Scene.hpp / Scene.cpp
+├── assets/ (simple sprites: player.png, platform.png, item.png)
+└── build/ (gitignore this)
+
+README.md must include:
+- Project title and one-sentence description
+- Key features and ECS architecture diagram placeholder
+- Build instructions for Windows (CMake + Visual Studio or MinGW + SFML setup)
+- How to run the demo
+- Controls (WASD/jump, etc.)
+- How to add new components/systems (example code snippets)
+
+Also generate a separate private text file: D:\C++\MiniEngine\_PRIVATE_NOTES_FOR_BEGINNER.txt
+Content: simple Chinese explanation of what this project does, what a game engine framework is, main files purpose, how to compile and run step-by-step for absolute beginners, what to expect when running the demo.
+
+Finally, provide exact git commands to initialize repo, add all files, commit, and push to remote:
+origin: https://github.com/liuyve552/MiniEngine
+
+Do not explain how to write code. Just output the complete project files and content directly.

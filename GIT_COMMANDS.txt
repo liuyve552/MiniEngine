@@ -1,0 +1,82 @@
+# Git Commands for MiniEngine Project
+
+## Initialize and Push to GitHub
+
+Execute these commands in order from the project root directory (D:\C++\MiniEngine):
+
+```bash
+# 1. Initialize git repository
+git init
+
+# 2. Add all files
+git add .
+
+# 3. Create initial commit
+git commit -m "Initial commit: MiniEngine 2D game framework with ECS architecture"
+
+# 4. Add remote repository
+git remote add origin https://github.com/liuyve552/MiniEngine
+
+# 5. Push to GitHub (main branch)
+git branch -M main
+git push -u origin main
+```
+
+## Alternative: If repository already exists on GitHub
+
+```bash
+# Clone the repository first
+git clone https://github.com/liuyve552/MiniEngine
+cd MiniEngine
+
+# Then copy your files into the cloned directory
+# And commit changes
+git add .
+git commit -m "Add complete MiniEngine implementation"
+git push origin main
+```
+
+## Common Git Commands for Future Updates
+
+```bash
+# Check status
+git status
+
+# Add specific files
+git add src/main.cpp
+
+# Add all changes
+git add .
+
+# Commit changes
+git commit -m "Your commit message here"
+
+# Push to remote
+git push origin main
+
+# Pull latest changes
+git pull origin main
+
+# Create a new branch
+git checkout -b feature-name
+
+# Switch branches
+git checkout main
+```
+
+## Before First Push
+
+Make sure you have:
+1. Created the repository on GitHub: https://github.com/liuyve552/MiniEngine
+2. Configured git with your credentials:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+   ```
+
+## Notes
+
+- The .gitignore file will prevent build/ directory and compiled files from being tracked
+- Make sure to commit regularly with meaningful messages
+- Consider creating branches for new features
+- Use pull requests for collaborative development

@@ -1,0 +1,155 @@
+# MiniEngine 项目说明（初学者指南）
+
+## 这个项目是什么？
+
+MiniEngine 是一个简单的 2D 游戏引擎框架，使用 C++20 和 SFML 图形库开发。它展示了如何构建一个基础的游戏引擎，包含实体-组件-系统（ECS）架构。
+
+## 什么是游戏引擎框架？
+
+游戏引擎框架是一套工具和代码结构，帮助开发者更容易地制作游戏。它提供了：
+- 窗口管理（创建游戏窗口）
+- 图形渲染（在屏幕上绘制图像）
+- 输入处理（键盘、鼠标控制）
+- 物理系统（移动、碰撞检测）
+- 场景管理（游戏关卡切换）
+
+## 主要文件说明
+
+### 核心文件
+- **Engine.hpp/cpp**: 游戏引擎主类，管理游戏循环和窗口
+- **Scene.hpp/cpp**: 场景类，管理游戏中的一个关卡或场景
+- **main.cpp**: 程序入口，创建演示场景
+
+### ECS 系统（Entity-Component-System）
+- **Entity**: 游戏对象（玩家、平台、敌人等）
+- **Component**: 组件，给实体添加属性（位置、图片、速度等）
+- **System**: 系统，处理具有特定组件的实体（渲染、移动、碰撞等）
+
+### 组件（Components/）
+- **Transform.hpp**: 位置、旋转、缩放
+- **Sprite.hpp**: 图片/精灵
+- **Velocity.hpp**: 速度
+- **Collider.hpp**: 碰撞体
+
+### 系统（Systems/）
+- **RenderSystem**: 渲染系统，绘制图像
+- **InputSystem**: 输入系统，处理键盘输入
+- **MovementSystem**: 移动系统，应用速度和重力
+- **CollisionSystem**: 碰撞系统，检测物体碰撞
+
+## 如何编译和运行（Windows）
+
+### 第一步：安装必需软件
+
+1. **安装 CMake**
+   - 下载：https://cmake.org/download/
+   - 选择 Windows x64 Installer
+   - 安装时选择"Add CMake to system PATH"
+
+2. **安装 Visual Studio 2022**
+   - 下载：https://visualstudio.microsoft.com/zh-hans/
+   - 选择"Community"版本（免费）
+   - 安装时勾选"使用 C++ 的桌面开发"
+
+3. **下载 SFML 2.6.1**
+   - 下载：https://www.sfml-dev.org/download/sfml/2.6.1/
+   - 选择"Visual C++ 17 (2022) - 64-bit"
+   - 解压到 C:\SFML-2.6.1\
+
+### 第二步：编译项目
+
+1. 打开命令提示符（CMD）或 PowerShell
+
+2. 进入项目目录：
+   ```
+   cd D:\C++\MiniEngine
+   ```
+
+3. 创建构建目录：
+   ```
+   mkdir build
+   cd build
+   ```
+
+4. 生成项目文件：
+   ```
+   cmake .. -G "Visual Studio 17 2022" -A x64
+   ```
+
+5. 编译项目：
+   ```
+   cmake --build . --config Release
+   ```
+
+### 第三步：运行游戏
+
+1. 进入可执行文件目录：
+   ```
+   cd Release
+   ```
+
+2. 运行游戏：
+   ```
+   MiniEngine.exe
+   ```
+
+## 运行时会看到什么？
+
+运行游戏后，你会看到：
+- 一个 800x600 的游戏窗口
+- 蓝色背景（天空色）
+- 一个绿色方块（玩家）
+- 几个棕色平台
+- 玩家会受重力影响下落
+
+## 游戏操作
+
+- **A 键**: 向左移动
+- **D 键**: 向右移动
+- **空格键**: 跳跃
+- **ESC 键**: 退出游戏
+
+## 常见问题
+
+### 问题1：找不到 SFML
+**解决方案**: 确保 SFML 安装在 C:\SFML-2.6.1\，或修改 CMakeLists.txt 中的路径
+
+### 问题2：编译错误
+**解决方案**:
+- 确保安装了 Visual Studio 2022
+- 确保选择了正确的 SFML 版本（Visual C++ 17）
+
+### 问题3：运行时缺少 DLL
+**解决方案**: CMake 会自动复制 SFML 的 DLL 文件到 Release 目录
+
+### 问题4：看不到图片
+**解决方案**: 这是正常的，项目会使用彩色方块作为占位符
+
+## 如何扩展这个引擎？
+
+1. **添加新组件**: 在 Components/ 目录创建新的 .hpp 文件
+2. **添加新系统**: 在 Systems/ 目录创建新的 .hpp 和 .cpp 文件
+3. **创建新场景**: 继承 Scene 类，实现自己的游戏关卡
+
+## 学习建议
+
+1. 先运行演示，理解游戏的基本运作
+2. 阅读 main.cpp，了解如何创建实体和添加组件
+3. 查看各个系统的实现，理解它们如何处理实体
+4. 尝试修改玩家速度、跳跃高度等参数
+5. 尝试添加更多平台或创建新的实体
+
+## 技术栈
+
+- **C++20**: 现代 C++ 标准
+- **SFML 2.6**: 简单快速多媒体库
+- **CMake**: 跨平台构建系统
+- **ECS 架构**: 实体-组件-系统设计模式
+
+## 进一步学习资源
+
+- SFML 官方教程：https://www.sfml-dev.org/tutorials/
+- ECS 架构介绍：搜索"Entity Component System"
+- C++20 特性：https://en.cppreference.com/
+
+祝你学习愉快！🎮

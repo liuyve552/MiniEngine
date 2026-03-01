@@ -1,0 +1,139 @@
+# MiniEngine 操作指南（有 Visual Studio）
+
+## 📋 操作步骤
+
+### 第一步：下载 SFML 库
+
+1. **访问 SFML 官网**
+   - 打开浏览器，访问：https://www.sfml-dev.org/download/sfml/2.6.1/
+
+2. **下载正确的版本**
+   - 找到 "Visual C++ 17 (2022) - 64-bit"
+   - 点击下载（文件名类似：SFML-2.6.1-windows-vc17-64-bit.zip）
+
+3. **解压到指定位置**
+   - 解压下载的 ZIP 文件
+   - 将解压后的文件夹重命名为 `SFML-2.6.1`
+   - 移动到 `C:\` 驱动器根目录
+   - 最终路径应该是：`C:\SFML-2.6.1\`
+
+4. **验证目录结构**
+   确保以下路径存在：
+   ```
+   C:\SFML-2.6.1\
+   ├── bin\
+   ├── include\
+   ├── lib\
+   └── ...
+   ```
+
+### 第二步：编译项目
+
+**方法 A：使用批处理脚本（推荐）**
+
+1. 打开文件资源管理器
+2. 进入 `D:\C++\MiniEngine\`
+3. 双击 `build.bat` 文件
+4. 等待编译完成（约 1-2 分钟）
+5. 编译成功后会自动启动游戏
+
+**方法 B：手动编译**
+
+1. 按 `Win + S` 搜索 "Developer Command Prompt for VS 2022"
+2. 以管理员身份运行
+3. 输入以下命令：
+
+```cmd
+cd D:\C++\MiniEngine
+cd build
+cmake .. -G "Visual Studio 17 2022" -A x64
+cmake --build . --config Release
+```
+
+### 第三步：运行游戏
+
+**如果编译成功：**
+
+- 方法 1：双击 `run.bat`
+- 方法 2：直接运行 `D:\C++\MiniEngine\build\Release\MiniEngine.exe`
+
+## 🎮 游戏操作
+
+- **A 键** - 向左移动
+- **D 键** - 向右移动
+- **空格键** - 跳跃
+- **ESC 键** - 退出游戏
+
+## ❓ 常见问题
+
+### Q1: 找不到 Visual Studio 17 2022
+
+**原因**：可能安装的是其他版本的 Visual Studio
+
+**解决方案**：
+1. 检查你的 Visual Studio 版本
+2. 如果是 VS 2019，修改命令为：
+   ```
+   cmake .. -G "Visual Studio 16 2019" -A x64
+   ```
+3. 如果是 VS 2017，修改为：
+   ```
+   cmake .. -G "Visual Studio 15 2017" -A x64
+   ```
+
+### Q2: 缺少 C++ 工具
+
+**解决方案**：
+1. 打开 Visual Studio Installer
+2. 点击你的 Visual Studio 版本旁边的 "修改"
+3. 勾选 "使用 C++ 的桌面开发"
+4. 点击右下角 "修改" 按钮
+5. 等待安装完成
+
+### Q3: CMake 找不到 SFML
+
+**解决方案**：
+1. 确认 SFML 在 `C:\SFML-2.6.1\`
+2. 如果在其他位置，修改 `CMakeLists.txt` 第 9 行：
+   ```cmake
+   set(SFML_DIR "你的SFML路径/lib/cmake/SFML" CACHE PATH "Path to SFML CMake config")
+   ```
+
+### Q4: 运行时缺少 DLL 文件
+
+**解决方案**：
+- CMake 会自动复制 SFML DLL 到 Release 目录
+- 如果仍然缺少，手动复制 `C:\SFML-2.6.1\bin\` 下的所有 DLL 文件到 `build\Release\`
+
+### Q5: 游戏窗口是黑色的
+
+**这是正常的！** 因为项目使用彩色方块作为占位符：
+- 绿色方块 = 玩家
+- 棕色方块 = 平台
+- 蓝色背景 = 天空
+
+## 📝 快速命令参考
+
+```cmd
+# 清理重新编译
+cd D:\C++\MiniEngine\build
+cmake --build . --config Release --clean-first
+
+# 只编译不运行
+cd D:\C++\MiniEngine\build
+cmake --build . --config Release
+
+# 运行游戏
+cd D:\C++\MiniEngine\build\Release
+MiniEngine.exe
+```
+
+## 🎯 下一步
+
+编译成功后，你可以：
+1. 修改 `src/main.cpp` 添加更多实体
+2. 创建自己的组件和系统
+3. 调整游戏参数（速度、跳跃高度等）
+4. 添加自己的图片资源到 `assets/` 目录
+
+祝你编译顺利！🚀

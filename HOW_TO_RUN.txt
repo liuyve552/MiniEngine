@@ -1,0 +1,108 @@
+# MiniEngine 运行指南
+
+## ⚠️ 重要提示
+
+MiniEngine 是一个 C++ 项目，需要以下环境才能编译和运行：
+
+### 必需软件
+
+1. **CMake 3.16+** ✅ (已安装: 4.2.2)
+2. **C++ 编译器** ❌ (需要安装)
+   - Visual Studio 2022 (推荐)
+   - 或 MinGW-w64
+3. **SFML 2.6+** ❌ (需要下载)
+
+## 📥 安装步骤
+
+### 1. 安装 Visual Studio 2022
+
+1. 访问：https://visualstudio.microsoft.com/zh-hans/downloads/
+2. 下载 "Community" 版本（免费）
+3. 安装时选择 "使用 C++ 的桌面开发"
+4. 等待安装完成（约 6-8 GB）
+
+### 2. 下载 SFML 2.6.1
+
+1. 访问：https://www.sfml-dev.org/download/sfml/2.6.1/
+2. 下载 "Visual C++ 17 (2022) - 64-bit" 版本
+3. 解压到 `C:\SFML-2.6.1\`
+
+### 3. 编译项目
+
+打开 **Developer Command Prompt for VS 2022**（不是普通 CMD）：
+
+```cmd
+cd D:\C++\MiniEngine
+mkdir build
+cd build
+cmake .. -G "Visual Studio 17 2022" -A x64
+cmake --build . --config Release
+```
+
+### 4. 运行游戏
+
+```cmd
+cd Release
+MiniEngine.exe
+```
+
+## 🎮 游戏操作
+
+- **A 键**: 向左移动
+- **D 键**: 向右移动
+- **空格**: 跳跃
+- **ESC**: 退出
+
+## 🔧 替代方案：使用 MinGW
+
+如果不想安装 Visual Studio，可以使用 MinGW：
+
+### 安装 MinGW-w64
+
+1. 下载：https://github.com/niXman/mingw-builds-binaries/releases
+2. 选择 x86_64-posix-seh 版本
+3. 解压并添加 bin 目录到 PATH
+
+### 下载 MinGW 版 SFML
+
+1. 下载 "GCC 13.1.0 MinGW (SEH) - 64-bit"
+2. 解压到 `C:\SFML-2.6.1\`
+
+### 编译命令
+
+```bash
+cd D:\C++\MiniEngine
+mkdir build
+cd build
+cmake .. -G "MinGW Makefiles"
+cmake --build .
+```
+
+### 运行
+
+```bash
+./MiniEngine.exe
+```
+
+## ❓ 常见问题
+
+### Q: CMake 找不到 SFML
+**A**: 修改 `CMakeLists.txt` 第 9 行，设置正确的 SFML 路径
+
+### Q: 缺少 DLL 文件
+**A**: CMake 会自动复制 SFML DLL，确保在 Release 目录运行
+
+### Q: 编译错误
+**A**: 确保：
+- Visual Studio 安装了 C++ 工具
+- SFML 版本匹配编译器
+- CMake 版本 >= 3.16
+
+## 📝 当前状态
+
+- ✅ 项目文件已创建
+- ✅ CMake 已安装
+- ❌ 需要安装 C++ 编译器
+- ❌ 需要下载 SFML 库
+
+完成上述安装后，即可编译运行 MiniEngine！
