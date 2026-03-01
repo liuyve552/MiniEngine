@@ -29,13 +29,12 @@ public:
         Sprite playerSprite;
         if (!playerSprite.loadTexture("assets/player.png")) {
             std::cerr << "Warning: Could not load player.png, using colored rectangle" << std::endl;
-            // Create a simple colored rectangle as fallback
-            sf::RenderTexture renderTexture;
-            renderTexture.create(32, 32);
-            renderTexture.clear(sf::Color::Green);
-            renderTexture.display();
-            playerSprite.texture = renderTexture.getTexture();
+            // Create a 1x1 white texture and use color to tint it
+            sf::Image image;
+            image.create(32, 32, sf::Color::White);
+            playerSprite.texture.loadFromImage(image);
             playerSprite.sprite.setTexture(playerSprite.texture);
+            playerSprite.setColor(sf::Color::Green);
         }
         componentManager_->addComponent(player, playerSprite);
 
@@ -78,12 +77,11 @@ private:
         Sprite platformSprite;
         if (!platformSprite.loadTexture("assets/platform.png")) {
             // Create colored rectangle as fallback
-            sf::RenderTexture renderTexture;
-            renderTexture.create(static_cast<unsigned int>(width), static_cast<unsigned int>(height));
-            renderTexture.clear(sf::Color(139, 69, 19));  // Brown
-            renderTexture.display();
-            platformSprite.texture = renderTexture.getTexture();
+            sf::Image image;
+            image.create(static_cast<unsigned int>(width), static_cast<unsigned int>(height), sf::Color::White);
+            platformSprite.texture.loadFromImage(image);
             platformSprite.sprite.setTexture(platformSprite.texture);
+            platformSprite.setColor(sf::Color(139, 69, 19));  // Brown
         }
         componentManager_->addComponent(platform, platformSprite);
 

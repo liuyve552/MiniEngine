@@ -55,7 +55,7 @@ void Engine::processEvents() {
             window_.close();
         }
 
-        if (event.type == sf::Event::KeyPressed && event.key.code == sf::Key::Escape) {
+        if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
             window_.close();
         }
 

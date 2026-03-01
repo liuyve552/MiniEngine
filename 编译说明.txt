@@ -1,0 +1,105 @@
+========================================
+✅ SFML 已成功安装！
+========================================
+
+SFML 位置：C:\SFML-2.6.1\
+
+现在需要使用 Visual Studio 的开发者命令提示符来编译项目。
+
+========================================
+编译步骤（重要！）
+========================================
+
+【第一步】打开 Visual Studio 开发者命令提示符
+
+方法 1：通过开始菜单
+1. 按 Win 键
+2. 搜索 "Developer Command Prompt"
+3. 找到 "Developer Command Prompt for VS 2022"
+4. 点击打开
+
+方法 2：通过 Visual Studio
+1. 打开 Visual Studio
+2. 点击菜单 "工具" -> "命令行" -> "开发者命令提示"
+
+方法 3：直接运行
+找到并运行这个文件：
+C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat
+
+
+【第二步】在开发者命令提示符中执行
+
+复制粘贴以下命令（一次一行）：
+
+cd D:\C++\MiniEngine\build
+cmake .. -G "Visual Studio 17 2022" -A x64
+cmake --build . --config Release
+
+
+【第三步】运行游戏
+
+编译成功后，执行：
+
+cd Release
+MiniEngine.exe
+
+
+========================================
+为什么需要开发者命令提示符？
+========================================
+
+普通的 CMD 或 PowerShell 没有配置 Visual Studio 的环境变量，
+CMake 无法找到编译器。
+
+开发者命令提示符会自动设置所有必要的环境变量。
+
+
+========================================
+预期输出
+========================================
+
+配置阶段：
+-- The CXX compiler identification is MSVC
+-- Detecting CXX compiler ABI info
+-- Configuring done
+-- Generating done
+
+编译阶段：
+Building CXX object ...
+Linking CXX executable MiniEngine.exe
+Build succeeded.
+
+
+========================================
+快速命令（复制使用）
+========================================
+
+cd D:\C++\MiniEngine\build && cmake .. -G "Visual Studio 17 2022" -A x64 && cmake --build . --config Release && cd Release && MiniEngine.exe
+
+
+========================================
+如果还是找不到 Visual Studio
+========================================
+
+可能的原因：
+1. Visual Studio 版本不是 2022
+2. 安装路径不同
+3. 没有安装 C++ 工具
+
+解决方案：
+1. 打开 Visual Studio Installer
+2. 检查已安装的版本
+3. 点击 "修改"
+4. 确保勾选 "使用 C++ 的桌面开发"
+5. 安装完成后重试
+
+
+========================================
+当前状态
+========================================
+
+✅ SFML 已下载并安装
+✅ 项目文件已准备就绪
+⏳ 等待在开发者命令提示符中编译
+
+下一步：打开 Developer Command Prompt for VS 2022

@@ -1,0 +1,81 @@
+========================================
+MiniEngine 快速启动指南
+========================================
+
+由于自动下载较慢，建议手动操作：
+
+【方案 A：手动下载（推荐）】
+
+1. 打开浏览器，访问：
+   https://www.sfml-dev.org/files/SFML-2.6.1-windows-vc17-64-bit.zip
+
+2. 下载完成后，解压 ZIP 文件
+
+3. 将解压后的文件夹重命名为 SFML-2.6.1
+
+4. 移动到 C:\ 驱动器根目录
+   最终路径：C:\SFML-2.6.1\
+
+5. 双击运行：D:\C++\MiniEngine\build.bat
+
+
+【方案 B：使用浏览器下载器】
+
+如果上面的链接下载慢，可以：
+1. 访问：https://www.sfml-dev.org/download/sfml/2.6.1/
+2. 找到 "Visual C++ 17 (2022) - 64-bit"
+3. 点击下载
+4. 按照方案 A 的步骤 2-5 操作
+
+
+【验证 SFML 安装】
+
+确保以下路径存在：
+C:\SFML-2.6.1\bin\
+C:\SFML-2.6.1\include\
+C:\SFML-2.6.1\lib\
+
+
+【编译运行】
+
+SFML 安装完成后：
+1. 双击：D:\C++\MiniEngine\build.bat
+2. 等待编译（约 1-2 分钟）
+3. 游戏自动启动
+
+
+【预期效果】
+
+游戏启动后你会看到：
+- 蓝色背景（天空）
+- 绿色方块（玩家）
+- 棕色平台
+- 玩家会受重力下落
+
+操作：
+- A/D 键：左右移动
+- 空格键：跳跃
+- ESC 键：退出
+
+
+【如果遇到问题】
+
+1. Visual Studio 找不到
+   → 打开 "Developer Command Prompt for VS 2022"
+   → cd D:\C++\MiniEngine\build
+   → cmake .. -G "Visual Studio 17 2022" -A x64
+   → cmake --build . --config Release
+
+2. SFML 路径错误
+   → 确认 C:\SFML-2.6.1\ 存在
+   → 检查目录结构是否正确
+
+3. 编译错误
+   → 查看错误信息
+   → 确保 Visual Studio 安装了 C++ 工具
+
+
+========================================
+下载链接（直接复制到浏览器）：
+https://www.sfml-dev.org/files/SFML-2.6.1-windows-vc17-64-bit.zip
+========================================
